@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this proof, please cite it as below."
+title: "Graffiti.pc Conjecture 377: total domination, isolated maximum-degree vertices and the median degree of a tree (proof and Lean formalization)"
+abstract: >-
+  A proof, formalized in Lean 4 (core library only), of Conjecture 377 of Written on the
+  Wall II (Graffiti.pc, 2009): every tree T on n > 2 vertices satisfies
+  gamma_t(T) >= iso(<M>) + upper median of the degree sequence. The proof and
+  formalization were produced by Claude (Anthropic) in a session directed by Navith Perera.
+authors:
+  - family-names: Perera
+    given-names: Navith
+version: 1.0.0
+date-released: 2026-11-30
+license: MIT
+keywords:
+  - Graffiti.pc
+  - Written on the Wall II
+  - total domination
+  - trees
+  - Lean 4
+  - formal verification
