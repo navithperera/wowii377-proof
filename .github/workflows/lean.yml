@@ -1,0 +1,39 @@
+name: Check proof
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build the Lean proof
+        run: lake build
+
+      - name: No sorry / admit / native_decide
+        run: "! grep -nE 'sorry|admit|native_decide' WOWII377.lean"
+
+      - name: Check axioms
+        run: |
+          lake env lean Check.lean | tee axioms.txt
+          grep -q "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt
+          ! grep -q "sorryAx" axioms.txt
+
+      - name: Install networkx
+        run: pip install networkx
+
+      - name: Check the Lean definitions against an independent implementation
+        run: |
+          lake env lean verification/Eval.lean | grep -E '^[0-9]+ \[' > rows.txt
+          python3 verification/compare_definitions.py rows.txt
+
+      - name: Search small trees
+        run: python3 verification/search_trees.py 12
