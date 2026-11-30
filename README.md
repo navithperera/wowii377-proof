@@ -6,7 +6,7 @@
 
 where γ_t is the total domination number, M is the set of maximum-degree vertices, and the upper median is that of the degree sequence (definition 68 of the list). The upper median is at least the lower median, so the result holds under any median convention.
 
-This repository proves the conjecture:
+This repository gives an independent proof of the conjecture (see *Prior work* for an earlier submission):
 
 - `paper/WOWII377_proof.pdf`: a 4-page write-up of the proof (LaTeX source alongside). On paper it also proves a slightly stronger statement and characterises when the bound |I| + 1 is attained.
 - `WOWII377.lean`: a complete Lean 4 formalisation of the conjectured inequality. It is 884 lines of core Lean (no Mathlib), has no `sorry`, and uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -16,7 +16,7 @@ This repository proves the conjecture:
 
 ## Prior work
 
-As of 29 November 2026, Conjecture 377 is marked open in *Written on the Wall II*, and searches of the literature, arXiv, the Formal Conjectures project and public repositories found no proof or counterexample. Many neighbouring conjectures on total domination in trees were settled in October–November 2026, largely by J. J. Gebendorfer. His proof of the closest one, Conjecture 376, gives only γ_t ≥ |I| + 1 when there is a single distance-sum minimizer, so it does not imply 377. DeLaViña, Larson, Pepper and Waller (2009) proved the related bound γ_t ≥ (components of ⟨M⟩) + 1.
+**Earlier submission.** On 30 November 2026, Dr DeLaViña let me know that Koyar Afrasyab had already submitted an AI-assisted proof of Conjecture 377 to her on 25 November 2026, before this work. That proof has priority; it had not yet been reviewed at the time of her reply. The proof in this repository was found independently: as of 29 November 2026, searches of the literature, arXiv, the Formal Conjectures project and public repositories had found no proof or counterexample. Many neighbouring conjectures on total domination in trees were settled in October–November 2026, largely by J. J. Gebendorfer. His proof of the closest one, Conjecture 376, gives only γ_t ≥ |I| + 1 when there is a single distance-sum minimizer, so it does not imply 377. DeLaViña, Larson, Pepper and Waller (2009) proved the related bound γ_t ≥ (components of ⟨M⟩) + 1.
 
 ## The Lean statement
 
